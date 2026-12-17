@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     crane.url = "github:ipetkov/crane";
     fenix = {
       url = "github:nix-community/fenix";
@@ -30,7 +30,7 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         sharedOptions = {
-          systemLinker = pkgs.stdenv.isLinux;
+          systemLinker = pkgs.stdenv.hostPlatform.isLinux;
           buildInputs = pkgs: [ pkgs.openssl ];
           nativeBuildInputs = pkgs: [ pkgs.pkg-config ];
           formatters = {
